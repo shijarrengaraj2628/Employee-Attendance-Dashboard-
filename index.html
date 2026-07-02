@@ -1,0 +1,408 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script><!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Employee Attendance Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    
+    <!--========== HEADER ==========-->
+    
+    <header class="header">
+
+        <div class="logo-box">
+
+            <img src="logo.png" alt="Logo">
+
+            <div>
+
+                <h2>Employee Attendance Dashboard</h2>
+                <p>Emp Attendance </p>
+
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="date-time">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <span id="liveDate"></span>
+                
+            </div>
+
+            <button class="admin-btn">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                HR Admin
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!--========== HERO ==========-->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <h1>
+
+                Welcome Back,
+
+                <span>HR Manager 👋</span>
+
+            </h1>
+
+            <p>
+
+                Manage employee attendance efficiently with
+                real-time attendance tracking and analytics.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!--========== DASHBOARD CARDS ==========-->
+
+    <section class="dashboard">
+
+        <div class="card total">
+
+            <i class="fa-solid fa-users"></i>
+
+            <div>
+
+                <h3 id="totalEmployees">0</h3>
+
+                <p>Total Employees</p>
+
+            </div>
+
+        </div>
+
+        <div class="card excellent">
+
+            <i class="fa-solid fa-award"></i>
+
+            <div>
+
+                <h3 id="excellentCount">0</h3>
+
+                <p>Excellent</p>
+
+            </div>
+
+        </div>
+
+        <div class="card good">
+
+            <i class="fa-solid fa-thumbs-up"></i>
+
+            <div>
+
+                <h3 id="goodCount">0</h3>
+
+                <p>Good</p>
+
+            </div>
+
+        </div>
+
+        <div class="card average">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            <div>
+
+                <h3 id="averageCount">0</h3>
+
+                <p>Average</p>
+
+            </div>
+
+        </div>
+
+        <div class="card poor">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <div>
+
+                <h3 id="poorCount">0</h3>
+
+                <p>Poor</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--========== FORM ==========-->
+
+    <section class="form-section">
+
+        <div class="section-title">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            <h2>Employee Attendance Form</h2>
+
+        </div>
+
+        <form id="attendanceForm">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+
+                    <label>Employee ID</label>
+
+                    <input type="number"
+                        id="employeeId"
+                        placeholder="EMP101">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Employee Name</label>
+
+                    <input type="text"
+                        id="employeeName"
+                        placeholder="Employee Name">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Department</label>
+
+                    <select id="department">
+
+                        <option value="">Select Department</option>
+
+                        <option>HR</option>
+
+                        <option>Finance</option>
+
+                        <option>Marketing</option>
+
+                        <option>Sales</option>
+
+                        <option>Development</option>
+
+                        <option>Testing</option>
+
+                        <option>Support</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Working Days</label>
+
+                    <input type="number"
+                        id="workingDays"
+                        placeholder="30">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Present Days</label>
+
+                    <input type="number"
+                        id="presentDays"
+                        placeholder="28">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Leave Days</label>
+
+                    <input type="number"
+                        id="leaveDays"
+                        placeholder="2">
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit Attendance
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!--========== REPORT ==========-->
+
+    <section class="table-section">
+
+        <div class="table-header">
+  
+            <h2>
+                 
+                <i class="fa-solid fa-table-list"></i>
+
+                Attendance Report
+
+            </h2>
+            <div class="report-header">
+
+    <h2>
+        <i class="fa-solid fa-table-list"></i>
+        Attendance Report
+    </h2>
+
+    <div class="report-actions">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Employee..."
+        >
+
+        <button id="csvBtn" class="export-btn">
+            <i class="fa-solid fa-file-csv"></i>
+            Export CSV
+        </button>
+
+        <button id="pdfBtn" class="export-btn pdf">
+            <i class="fa-solid fa-file-pdf"></i>
+            Export PDF
+        </button>
+
+    </div>
+
+</div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>S.No</th>
+
+                        <th>Employee ID</th>
+
+                        <th>Name</th>
+
+                        <th>Department</th>
+
+                        <th>Working Days</th>
+
+                        <th>Present Days</th>
+
+                        <th>Leave Days</th>
+
+                        <th>Attendance %</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="attendanceTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!--========== FOOTER ==========-->
+
+    <footer>
+
+        <h3>Emp Attendance</h3>
+
+        <p>
+
+            Employee Attendance Management System
+
+        </p>
+
+        <p>
+
+            Developed by
+
+            <strong>R. SHIJA</strong>
+
+        </p>
+
+        <p>
+
+            Cyber Security Student • Front-End Web Developer • UI Enthusiast
+
+        </p>
+
+        <p>
+
+            © 2026 All Rights Reserved
+
+        </p>
+
+    </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
